@@ -259,6 +259,8 @@ function initContactForm() {
         const name = document.getElementById('name');
         const email = document.getElementById('email');
         const phone = document.getElementById('phone');
+        const phoneCountry = document.getElementById('phone-country');
+        const countryCode = document.getElementById('country-code');
         const userType = document.getElementById('user-type');
         const projectCity = document.getElementById('project-city');
         const compliance = document.getElementById('compliance');
@@ -285,17 +287,21 @@ function initContactForm() {
             clearError(email);
         }
         
-        // Validate phone (optional but if provided, should be valid)
-        if (phone.value.trim()) {
-            const phoneRegex = /^[0-9]{7,15}$/;
-            if (!phoneRegex.test(phone.value.replace(/\s/g, ''))) {
-                showError(phone, 'Please enter a valid phone number');
-                isValid = false;
-            } else {
-                clearError(phone);
-            }
+        // Phone and calling code are both required; retain easy national-number entry.
+        const nationalNumber = phone.value.replace(/[^0-9]/g, '');
+        if (!phoneCountry || !countryCode || !/^\+[0-9]{1,4}$/.test(countryCode.value)) {
+            showError(phoneCountry || phone, 'Please choose your country / calling code from the list');
+            isValid = false;
+        } else {
+            clearError(phoneCountry);
         }
-        
+        if (!phone.value.trim() || !/^[0-9\s().+-]+$/.test(phone.value.trim()) || nationalNumber.length < 6 || nationalNumber.length > 15) {
+            showError(phone, 'Please enter a valid phone number (6–15 digits)');
+            isValid = false;
+        } else {
+            clearError(phone);
+        }
+
         // Validate new required fields
         if (!userType.value) {
             showError(userType, 'Please select your type');
@@ -371,7 +377,7 @@ function initContactForm() {
             const request = {
                 name: name.value.trim(),
                 email: email.value.trim(),
-                phone: phone.value.trim() ? document.getElementById('country-code').value+' '+phone.value.trim() : '',
+                phone: countryCode.value + ' ' + nationalNumber,
                 userType: selectedText(userType),
                 projectCity: projectCity.value.trim(),
                 compliance: compliance.value === 'other' ? otherComplianceInput.value.trim() : selectedText(compliance),
