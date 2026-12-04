@@ -146,10 +146,10 @@
             canonicalUrl.searchParams.set('category', 'ply-osb');
             canonicalUrl.searchParams.set('product', canonicalProductId);
         }
-        const canonicalLink = document.createElement('link');
+        const canonicalLink = document.querySelector('link[rel="canonical"]') || document.createElement('link');
         canonicalLink.rel = 'canonical';
         canonicalLink.href = canonicalUrl.href;
-        document.head.appendChild(canonicalLink);
+        if (!canonicalLink.isConnected) document.head.appendChild(canonicalLink);
         document.querySelector('meta[property="og:url"]').content = canonicalUrl.href;
 
         // Function to update product detail page
@@ -186,10 +186,11 @@
                 brand: { '@type': 'Brand', name: 'GNORD' },
                 url: canonicalUrl.href
             };
-            const structuredData = document.createElement('script');
+            const structuredData = document.querySelector('#gnord-product-jsonld') || document.createElement('script');
+            structuredData.id = 'gnord-product-jsonld';
             structuredData.type = 'application/ld+json';
             structuredData.textContent = JSON.stringify(productSchema);
-            document.head.appendChild(structuredData);
+            if (!structuredData.isConnected) document.head.appendChild(structuredData);
             
             // Update product heading
             const heading = document.getElementById('product-detail-heading');
