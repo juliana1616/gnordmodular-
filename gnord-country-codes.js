@@ -111,9 +111,14 @@
                 mark(next);
                 return;
             }
-            if (event.key === 'Enter' && !menu.hidden && active >= 0 && visible[active]) {
+            if (event.key === 'Enter' && !menu.hidden) {
+                // Enter chooses a highlighted, exact or unique match; it never
+                // accidentally submits the whole enquiry while the list is open.
                 event.preventDefault();
-                select(visible[active]);
+                const query = clean(input.value);
+                const exact = visible.find(r => clean(r.name) === query || clean(r.label) === query);
+                const match = active >= 0 ? visible[active] : (exact || (visible.length === 1 ? visible[0] : null));
+                if (match) select(match);
             }
         });
         input.addEventListener('blur', () => { resolveExact(); close(); });
