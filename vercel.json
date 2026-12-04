@@ -3,9 +3,27 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.gnordmodularfurniture.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gnordmodularfurniture.com"
+        }
+      ],
       "destination": "https://gnordmodularfurniture.com/:path*",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/product-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "7"
+        }
+      ],
+      "destination": "/seo-product-7.html"
     }
   ]
 }
