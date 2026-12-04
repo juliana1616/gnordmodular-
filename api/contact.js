@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   const importSupport = field(data.importSupport, 150);
   const message = field(data.message, 10000);
 
-  if (!name || !looksLikeEmail(email) || !clientType || !projectCity || !compliance || !design || !importSupport || !message) {
+  if (!name || !looksLikeEmail(email) || !/^\+[0-9]{1,4} [0-9]{6,15}$/.test(phone) || !clientType || !projectCity || !compliance || !design || !importSupport || !message) {
     return res.status(400).json({ error: 'Please complete all required enquiry fields with a valid email address.' });
   }
 
@@ -83,12 +83,12 @@ export default async function handler(req, res) {
     'New GNORD website enquiry',
     'Name: ' + name,
     'Reply email: ' + email,
-    'Phone: ' + (phone || 'Not provided'),
+    'Phone: ' + phone,
     'Client type: ' + clientType,
     'Project city: ' + projectCity,
     'Required compliance: ' + compliance,
     'Design enquiry: ' + design,
-    'Import support: ' + importSupport,
+    'Import customs support: ' + importSupport,
     '',
     'Message:',
     message,
