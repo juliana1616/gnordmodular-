@@ -3,9 +3,118 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.gnordmodularfurniture.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gnordmodularfurniture.com"
+        }
+      ],
       "destination": "https://gnordmodularfurniture.com/:path*",
       "permanent": true
+    }
+  ],
+  "routes": [
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "1"
+        }
+      ],
+      "dest": "/seo-product-1.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "2"
+        }
+      ],
+      "dest": "/seo-product-2.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "3"
+        }
+      ],
+      "dest": "/seo-product-3.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "4"
+        }
+      ],
+      "dest": "/seo-product-4.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "5"
+        }
+      ],
+      "dest": "/seo-product-5.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "6"
+        }
+      ],
+      "dest": "/seo-product-6.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "7"
+        }
+      ],
+      "dest": "/seo-product-7.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "8"
+        }
+      ],
+      "dest": "/seo-product-8.html"
+    },
+    {
+      "src": "^/product-detail\\.html$",
+      "has": [
+        {
+          "type": "query",
+          "key": "product",
+          "value": "9"
+        }
+      ],
+      "dest": "/seo-product-9.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
