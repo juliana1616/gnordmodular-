@@ -13,9 +13,9 @@
       "permanent": true
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/product-detail.html",
+      "src": "^/product-detail\\.html$",
       "has": [
         {
           "type": "query",
@@ -23,7 +23,10 @@
           "value": "7"
         }
       ],
-      "destination": "/seo-product-7.html"
+      "dest": "/seo-product-7.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
