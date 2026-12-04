@@ -289,13 +289,13 @@ function initContactForm() {
         
         // Phone and calling code are both required; retain easy national-number entry.
         const nationalNumber = phone.value.replace(/[^0-9]/g, '');
-        if (!phoneCountry || !countryCode || !/^\\+[0-9]{1,4}$/.test(countryCode.value)) {
+        if (!phoneCountry || !countryCode || !/^\+[0-9]{1,4}$/.test(countryCode.value)) {
             showError(phoneCountry || phone, 'Please choose your country / calling code from the list');
             isValid = false;
         } else {
             clearError(phoneCountry);
         }
-        if (!phone.value.trim() || !/^[0-9\\s().+-]+$/.test(phone.value.trim()) || nationalNumber.length < 6 || nationalNumber.length > 15) {
+        if (!phone.value.trim() || !/^[0-9\s().+-]+$/.test(phone.value.trim()) || nationalNumber.length < 6 || nationalNumber.length > 15) {
             showError(phone, 'Please enter a valid phone number (6–15 digits)');
             isValid = false;
         } else {
